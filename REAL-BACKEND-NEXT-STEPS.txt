@@ -1,0 +1,17 @@
+HAYAT FLOW — WHAT IS NEEDED FOR A REAL MULTI-USER SERVICE
+========================================================
+
+The included project is a browser-only demo. It is useful for UI, flow and hackathon demonstrations, but not for real patient data or real donor dispatch.
+
+Backend building blocks:
+1. Authentication: managed email/phone sign-in; server-verified sessions.
+2. Roles: member, donor, coordinator, admin. Admin role assigned only by server-side owner account/invitation.
+3. Database tables: profiles, donor_profiles, blood_requests, request_matches, notifications, hospitals, audit_events.
+4. Privacy: private phone/email; public directory exposes only consented display name, blood group, broad area and availability.
+5. Matching: same blood-group label can be used to surface possible profiles, but it must never be treated as a transfusion compatibility decision. Hospital/blood-bank screening and crossmatch remain mandatory.
+6. Notifications: server-side event when a request is approved; identify eligible opted-in profiles for review; send push/email/SMS only through consented, rate-limited providers.
+7. Admin portal: server-side role checks on every read/write, audit log, multi-factor authentication, password reset and access revocation. A password in browser JavaScript is not private.
+8. Locations: store area-level or facility-approved coordinates. Never show patients' homes or precise addresses publicly.
+9. Operations: hospital/coordinator verification, donor eligibility process, abuse reports, duplicate-request handling, retention/deletion policy, backups and monitoring.
+
+Suggested implementation choices: Supabase/Firebase or a custom API with PostgreSQL; FCM/Web Push for device notifications; an approved map provider. Keep API secrets only on the server.

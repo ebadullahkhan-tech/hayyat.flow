@@ -1,0 +1,10 @@
+HAYAT FLOW PROJECT FILES
+
+HTML: index.html, login.html, signup.html, dashboard.html, donors.html, requests.html, request-blood.html, register-donor.html, locations.html, notifications.html, activity.html, profile.html, campaign.html, admin.html, about.html
+CSS: style.css
+JavaScript: app.js
+PWA: manifest.json, sw.js
+Images: logo.png, app-icon-192.png, app-icon-512.png, clinic-hero.png, video-poster.jpg
+Video: hayatflow-promo.mp4
+
+All assets are in the root folder; no assets/ directory is used.
